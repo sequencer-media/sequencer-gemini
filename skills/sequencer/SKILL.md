@@ -15,6 +15,8 @@ Use the Sequencer MCP tools for work on the user's Sequencer account and project
 
 ## Workflow
 
+Before planning a new multi-step Sequencer project, call `list_sequencer_skills`, match the user goal to the returned descriptions, and load the best match with `get_sequencer_skill`. Briefly explain the choice. The live catalog includes newly published workflows; proceed normally if none applies. For an explicitly named skill, discover its current ID and load it before planning or generation.
+
 1. Establish context with `list_workspaces`, `list_edits`, or another narrow read tool.
 2. Before timeline changes, call `get_edit_full` so current scenes, shots, media, audio, overlays, transitions, and exports are understood together.
 3. Prefer narrow mutation tools such as `update_shot`, `update_shot_media_ref`, and `update_audio_track` over broad replacements.
@@ -31,8 +33,8 @@ Use the Sequencer MCP tools for work on the user's Sequencer account and project
 
 ## Reliability
 
-- Use `get_model_catalog` to select an exact model ID and inspect supported inputs, durations, resolutions, audio options, and reference limits. Keep public model names unchanged and internal routing private.
-- Before generation, call `quote_generation` with every billable setting. Show the model name, settings, USD total, timestamp, and whether the result is an estimate. Resolve missing inputs before presenting a total. Respect a budget the user already approved; otherwise ask for approval of the concrete plan and quote.
+- When you need to choose a media model and have no routing guide, load `recommend-media-model` with `get_sequencer_skill`. Scope it to the needed modality when supported. Honor explicit model choices and approved project settings. With known settings, quote the exact model directly. Check unresolved settings through `get_model_catalog` with exact `modelIds`, relevant fields, and `includeGuidance: false` when supported. Search the category to discover candidates.
+- For a project, estimate the total in USD and put the spending ceiling in the same proposal as the creative plan. Use catalog prices and `quote_generation` for planned billable work. Once approved, check individual quotes internally and continue within the approved scope and remaining budget. Ask for another approval only for a material scope change or a higher ceiling. For standalone generation approval, show the quote and chat spending limit with three choices in one prompt: Approve once, Approve for the rest of this chat, or Decline. Accept plain-text chat approval of the displayed limit and media scope. Check later quotes internally within that approval.
 - Pass the approved `maxCostUsd` and a stable `idempotencyKey` to generation tools when supported. Reuse that key for retries of the same request, and check the returned media ID before submitting again.
 - `maxCostUsd` limits each output. For multiple outputs or shots, allocate the approved total across jobs and track the remaining budget. The sum of those limits must stay within the approved total.
 - Poll `get_media` until completion or a terminal error. Report the playable output URL and actual project URL returned by the tool. Link setup and discovery to `https://sequencer.media/plugin`. A queued job is still in progress.
