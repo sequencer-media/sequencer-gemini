@@ -1,5 +1,18 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sequencer",
-  "description": "Create AI images, video, and audio, quote generation costs, and edit Sequencer projects."
+  "displayName": "Sequencer",
+  "version": "0.4.0",
+  "description": "Generate images, video and audio, check costs before spending credits, and edit Sequencer projects.",
+  "author": {
+    "name": "Sequencer",
+    "email": "support@sequencer.media",
+    "url": "https://sequencer.media"
+  },
+  "logo": "logo.svg",
+  "suggestedPrompts": [
+    "List three video models available in Sequencer without generating media.",
+    "Quote a five-second animation of my product photo. Wait for approval before generating.",
+    "Plan a three-shot vertical ad in Sequencer and show me the estimated cost."
+  ]
 }
